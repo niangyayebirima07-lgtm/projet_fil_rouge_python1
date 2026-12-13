@@ -1,1 +1,0 @@
-print("Gestion des étudiants")
