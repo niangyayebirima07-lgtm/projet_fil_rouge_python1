@@ -34,7 +34,9 @@ while choix != "7":
     print(" GESTION DES ETUDIANTS")
     print("========================================")
     print("1. Ajouter un étudiant")
-    print("2. Afficher les étudiants")
+    print("2. " \
+    "" \
+    "étudiants")
     print("3. Rechercher un étudiant")
     print("4. Enregistrer les notes")
     print("5. Afficher le bulletin d'un étudiant")
@@ -96,14 +98,17 @@ while choix != "7":
     print("Nombre total de filières :", len(filieres))
 
     def verifier_filiere(filiere):
-
+     
      if filiere in filieres:
 
         print("Filière valide")
 
         return True
-
+     
      else:
 
         print("Filière invalide")
+
         return False
+     etudiants = []
+
