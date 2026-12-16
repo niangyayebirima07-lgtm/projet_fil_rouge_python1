@@ -111,4 +111,28 @@ while choix != "7":
 
         return False
      etudiants = []
-
+     def ajouter_etudiant(etudiant):
+         matricule = etudiant["matricule"] 
+         for e in etudiants:
+             if e["matricule"] == matricule:
+                 print("Erreur : le matricule existe déjà.")
+                 return False
+             nom = input("Nom : ")
+         prenom = input("Prénom : ")
+         age = int(input("Âge : "))
+         filiere = input("Filière : ")
+         if age < 16:
+                print("Erreur : l'âge doit être supérieur ou égal à 16 ans.")
+                return False   
+         if not verifier_filiere(filiere):
+                return False
+         etudiant = {
+             
+             "matricule": matricule,
+             "nom": nom,
+             "prenom": prenom,
+             "age": age,
+             "filiere": filiere
+         }
+         etudiants.append(etudiant)
+         print("Étudiant enregistré avec succès ") 
