@@ -119,3 +119,5 @@ while choix != "7":
     def afficher_etudiants():
         for etudiant in etudiants:
             print(etudiant)
+            def nombre_etudiants():
+                print("Nombre total d'étudiants :", len(etudiants))
