@@ -189,3 +189,57 @@ def trier_etudiants():
     moyenne = sum(notes.values()) / 3
     print("Moyenne :", round(moyenne, 2))
     return moyenne
+def generer_bulletin(etudiants):
+    matricule = input("Entrez le matricule : ")
+
+    # 1. On cherche l'étudiant
+    etudiant_trouve = None
+    for e in etudiants:
+        if e["matricule"] == matricule:
+            etudiant_trouve = e
+            break
+
+    if etudiant_trouve is None:
+        print("Erreur : aucun étudiant avec ce matricule.")
+        return False
+
+    # 2. On récupère ses notes
+    # Si l'étudiant n'a pas encore de notes, on les demande
+    if "notes" not in etudiant_trouve:
+        print("Saisie des notes :")
+        python = float(input("Note Python : "))
+        maths = float(input("Note Mathématiques : "))
+        anglais = float(input("Note Anglais : "))
+        etudiant_trouve["notes"] = {
+            "Python": python,
+            "Mathématiques": maths,
+            "Anglais": anglais
+        }
+
+    notes = etudiant_trouve["notes"]
+
+    # 3. Calcul de la moyenne
+    moyenne = sum(notes.values()) / len(notes)
+
+    # 4. Décision
+    if moyenne >= 10:
+        decision = "ADMIS"
+    else:
+        decision = "AJOURNÉ"
+
+    # 5. Affichage du bulletin
+    print("==================================")
+    print("BULLETIN DE NOTES")
+    print("==================================")
+    print(f"Matricule : {etudiant_trouve['matricule']}")
+    print(f"Nom : {etudiant_trouve['nom']}")
+    print(f"Prénom : {etudiant_trouve['prenom']}")
+    print("Matières Notes")
+    print("-----------------------------------------------------")
+    for matiere, note in notes.items():
+        print(f"{matiere} {note}")
+    print("--------------------------------------------------")
+    print(f"Moyenne générale {moyenne:.2f}")
+    print(f"Décision : {decision}")
+    print("==================================")
+    return True
