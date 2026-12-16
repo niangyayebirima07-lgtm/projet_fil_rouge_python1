@@ -121,3 +121,10 @@ while choix != "7":
             print(etudiant)
             def nombre_etudiants():
                 print("Nombre total d'étudiants :", len(etudiants))
+def rechercher_etudiant(matricule):
+    for etudiant in etudiants:
+        if etudiant["matricule"] == matricule:
+            print(etudiant)
+            return etudiant
+    print("Etudiant introuvable")
+    return None
