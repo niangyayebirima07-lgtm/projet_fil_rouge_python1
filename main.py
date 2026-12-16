@@ -128,3 +128,9 @@ def rechercher_etudiant(matricule):
             return etudiant
     print("Etudiant introuvable")
     return None
+
+def afficher_indice(indice):
+    if 0 <= indice < len(etudiants):
+        print(etudiants[indice])
+    else:
+        print("Indice invalide")
