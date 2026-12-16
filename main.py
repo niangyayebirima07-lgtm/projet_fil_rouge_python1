@@ -77,3 +77,11 @@ while choix != "7":
     else:
         print("Choix invalide, entrez un nombre entre 1 et 7.")
 
+        etudiant = {
+    "matricule": matricule,
+    "nom": nom,
+    "prenom": prenom,
+    "age": age,
+    "filiere": filiere
+}
+
