@@ -84,4 +84,4 @@ while choix != "7":
     "age": age,
     "filiere": filiere
 }
-
+filieres = ("GELO", "SRT", "DevWeb")
