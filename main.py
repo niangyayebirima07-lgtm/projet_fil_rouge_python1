@@ -134,3 +134,16 @@ def afficher_indice(indice):
         print(etudiants[indice])
     else:
         print("Indice invalide")
+def verifier_etudiant(matricule):
+
+    for etudiant in etudiants:
+
+        if etudiant["matricule"] == matricule:
+
+            print("Etudiant présent dans la liste")
+
+            return True
+
+    print("Etudiant absent")
+
+    return False
