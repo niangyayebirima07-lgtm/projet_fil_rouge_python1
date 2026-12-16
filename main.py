@@ -178,3 +178,14 @@ def trier_etudiants():
     etudiant["notes"] = notes
 
     print("Notes enregistrées avec succès")
+    def calculer_moyenne(matricule):
+     etudiant = rechercher_etudiant(matricule)
+    if etudiant is None:
+        return
+    notes = etudiant["notes"]
+    if len(notes) != 3:
+        print("Les notes ne sont pas encore complètes")
+        return
+    moyenne = sum(notes.values()) / 3
+    print("Moyenne :", round(moyenne, 2))
+    return moyenne
