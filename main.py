@@ -147,3 +147,8 @@ def verifier_etudiant(matricule):
     print("Etudiant absent")
 
     return False
+def trier_etudiants():
+
+    etudiants.sort(key=lambda e: e["nom"])
+
+    afficher_etudiants()
