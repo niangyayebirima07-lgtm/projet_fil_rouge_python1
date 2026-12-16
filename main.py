@@ -116,4 +116,6 @@ while choix != "7":
          for _ in range(nombre_etudiants):
              print(f"Etudiant {_ + 1}")
              ajouter_etudiant()    
-                
+    def afficher_etudiants():
+        for etudiant in etudiants:
+            print(etudiant)
