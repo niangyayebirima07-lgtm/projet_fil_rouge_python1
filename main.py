@@ -148,7 +148,33 @@ def verifier_etudiant(matricule):
 
     return False
 def trier_etudiants():
-
     etudiants.sort(key=lambda e: e["nom"])
-
     afficher_etudiants()
+
+    def saisir_notes(matricule):
+
+     etudiant = rechercher_etudiant(matricule)
+
+    if etudiant is None:
+
+        return
+
+    notes = {}
+
+    matieres = ["Python", "Mathématiques", "Anglais"]
+
+    for matiere in matieres:
+
+        note = float(input("Note en " + matiere + " : "))
+
+        while note < 0 or note > 20:
+
+            print("La note doit être comprise entre 0 et 20")
+
+            note = float(input("Saisir une nouvelle note : "))
+
+        notes[matiere] = note
+
+    etudiant["notes"] = notes
+
+    print("Notes enregistrées avec succès")
