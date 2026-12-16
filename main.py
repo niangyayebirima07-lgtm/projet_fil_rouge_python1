@@ -84,4 +84,15 @@ while choix != "7":
     "age": age,
     "filiere": filiere
 }
-filieres = ("GELO", "SRT", "DevWeb")
+        filieres=("GELO", "SRT","Devweb")
+
+        def afficher_filieres():
+         print("LISTE DES FILIERES")
+
+    for filiere in filieres:
+
+        print(filiere)
+
+    print("Nombre total de filières :", len(filieres))
+
+    
