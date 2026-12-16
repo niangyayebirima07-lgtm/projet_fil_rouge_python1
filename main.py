@@ -95,4 +95,15 @@ while choix != "7":
 
     print("Nombre total de filières :", len(filieres))
 
-    
+    def verifier_filiere(filiere):
+
+     if filiere in filieres:
+
+        print("Filière valide")
+
+        return True
+
+     else:
+
+        print("Filière invalide")
+        return False
