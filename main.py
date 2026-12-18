@@ -284,7 +284,7 @@ def statistiques_classe(etudiants):
     print("Étudiants ajournés :", ajournes)
 
     if len(evalues) > 0:
-
+        
         moyennes = []
 
         for etudiant in evalues:
@@ -304,3 +304,188 @@ def statistiques_classe(etudiants):
     else:
         print("Aucun étudiant évalué.")
     print("==================================")
+    statistiques_classe(etudiants)
+    # 1. Fonction pour ajouter un étudiant
+
+def ajouter_etudiant(etudiants):
+
+    matricule = input("Matricule : ")
+
+    for etudiant in etudiants:
+
+        if etudiant["matricule"] == matricule:
+
+            print("Ce matricule existe déjà.")
+
+            return
+
+    nom = input("Nom : ")
+
+    prenom = input("Prénom : ")
+
+    age = int(input("Âge : "))
+
+    filiere = input("Filière : ")
+
+    if age < 16:
+
+        print("Âge invalide.")
+
+        return
+
+    nouvel_etudiant = {
+
+        "matricule": matricule,
+
+        "nom": nom,
+
+        "prenom": prenom,
+
+        "age": age,
+
+        "filiere": filiere,
+
+        "notes": {},
+
+        "moyenne": None
+
+    }
+
+    etudiants.append(nouvel_etudiant)
+
+    print("Étudiant ajouté avec succès.")
+
+# 2. Fonction pour afficher les étudiants
+
+def afficher_etudiants(etudiants):
+
+    for etudiant in etudiants:
+
+        print(etudiant)
+
+# 3. Fonction pour rechercher un étudiant
+
+def rechercher_etudiant(etudiants):
+
+    matricule = input("Entrez le matricule : ")
+
+    for etudiant in etudiants:
+
+        if etudiant["matricule"] == matricule:
+
+            print("Étudiant trouvé :", etudiant)
+
+            return etudiant
+
+    print("Étudiant introuvable.")
+
+    return None
+
+# 4. Fonction pour saisir les notes
+
+def saisir_notes(etudiants):
+
+    etudiant = rechercher_etudiant(etudiants)
+
+    if etudiant is None:
+
+        return
+
+    notes = {}
+
+    for matiere in ["Python", "Mathématiques", "Anglais"]:
+
+        note = float(input("Note en " + matiere + " : "))
+
+        while note < 0 or note > 20:
+
+            print("La note doit être comprise entre 0 et 20.")
+
+            note = float(input("Nouvelle note : "))
+
+        notes[matiere] = note
+
+    etudiant["notes"] = notes
+
+    etudiant["moyenne"] = calculer_moyenne(notes)
+
+    print("Notes enregistrées avec succès.")
+
+# 5. Fonction pour calculer la moyenne
+
+def calculer_moyenne(notes):
+
+    return sum(notes.values()) / len(notes)
+
+# 6. Fonction pour générer le bulletin
+
+def generer_bulletin(etudiants):
+
+    etudiant = rechercher_etudiant(etudiants)
+
+    if etudiant is None:
+
+        return
+
+    print("\n===== BULLETIN DE NOTES =====")
+
+    print("Matricule :", etudiant["matricule"])
+
+    print("Nom :", etudiant["nom"])
+
+    print("Prénom :", etudiant["prenom"])
+
+    for matiere, note in etudiant["notes"].items():
+
+        print(matiere, ":", note)
+
+    if etudiant["moyenne"] is not None:
+
+        print("Moyenne :", round(etudiant["moyenne"], 2))
+
+        if etudiant["moyenne"] >= 10:
+
+            print("Décision : ADMIS")
+
+        else:
+
+            print("Décision : AJOURNÉ")
+
+# 7. Fonction pour produire les statistiques
+
+def statistiques_classe(etudiants):
+    evalues = []
+    for etudiant in etudiants:
+        if etudiant.get("moyenne") is not None:
+            evalues.append(etudiant)
+    admis = 0
+    ajournes = 0
+    for etudiant in evalues:
+        if etudiant["moyenne"] >= 10:
+            admis += 1
+        else:
+            ajournes += 1
+    print("\n===== STATISTIQUES DE LA CLASSE =====")
+    print("Nombre d'étudiants :", len(etudiants))
+    print("Étudiants évalués :", len(evalues))
+    print("Étudiants admis :", admis)
+    print("Étudiants ajournés :", ajournes)
+    if len(evalues) > 0:
+        moyennes = [e["moyenne"] for e in evalues]
+        print("Moyenne de la classe :", round(sum(moyennes) / len(moyennes), 2))
+        print("Meilleure moyenne :", max(moyennes))
+        print("Plus faible moyenne :", min(moyennes))
+        print("Étudiants ayant une moyenne >= 15 :")
+        for e in evalues:
+            if e["moyenne"] >= 15:
+                print(e["prenom"], e["nom"], ":", e["moyenne"])
+# 8. Fonction pour afficher le menu
+def afficher_menu():
+    print("\n===== GESTION DES ETUDIANTS =====")
+    print("1. Ajouter un étudiant")
+    print("2. Afficher les étudiants")
+    print("3. Rechercher un étudiant")
+    print("4. Enregistrer les notes")
+    print("5. Afficher le bulletin")
+    print("6. Afficher les statistiques")
+    print("7. Quitter")
