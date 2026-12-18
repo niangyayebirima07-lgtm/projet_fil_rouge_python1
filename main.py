@@ -283,8 +283,9 @@ def statistiques_classe(etudiants):
 
     print("Étudiants ajournés :", ajournes)
 
-    if len(evalues) > 0:
+    if len(evalues) > 0:  
         
+
         moyennes = []
 
         for etudiant in evalues:
@@ -303,8 +304,8 @@ def statistiques_classe(etudiants):
                       ":", etudiant["moyenne"])
     else:
         print("Aucun étudiant évalué.")
-    print("==================================")
-    statistiques_classe(etudiants)
+print("==================================") 
+statistiques_classe(etudiants)
     # 1. Fonction pour ajouter un étudiant
 
 def ajouter_etudiant(etudiants):
@@ -489,3 +490,14 @@ def afficher_menu():
     print("5. Afficher le bulletin")
     print("6. Afficher les statistiques")
     print("7. Quitter")
+print("==================================")
+
+# Fonction lambda pour calculer la moyenne de trois notes
+
+moyenne = lambda note1, note2, note3: (note1 + note2 + note3) / 3
+
+# Test de la fonction
+
+resultat = moyenne(15, 12, 16)
+
+print("La moyenne des trois notes est :", round(resultat, 2))
