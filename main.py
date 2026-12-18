@@ -243,3 +243,64 @@ def generer_bulletin(etudiants):
     print(f"Décision : {decision}")
     print("==================================")
     return True
+def statistiques_classe(etudiants):
+
+    total = len(etudiants)
+
+    evalues = []
+
+    admis = 0
+
+    ajournes = 0
+
+    for etudiant in etudiants:
+
+        if etudiant.get("moyenne") is not None:
+
+            evalues.append(etudiant)
+
+    for etudiant in evalues:
+
+        if etudiant["moyenne"] >= 10:
+
+            admis += 1
+
+        else:
+
+            ajournes += 1
+
+    print("\n==================================")
+
+    print("     STATISTIQUES DE LA CLASSE")
+
+    print("==================================")
+
+    print("Nombre d'étudiants :", total)
+
+    print("Étudiants évalués :", len(evalues))
+
+    print("Étudiants admis :", admis)
+
+    print("Étudiants ajournés :", ajournes)
+
+    if len(evalues) > 0:
+
+        moyennes = []
+
+        for etudiant in evalues:
+
+            moyennes.append(etudiant["moyenne"])
+
+        moyenne_classe = sum(moyennes) / len(moyennes)
+        print("Moyenne de la classe :", round(moyenne_classe, 2))
+        print("Meilleure moyenne :", max(moyennes))
+        print("Plus faible moyenne :", min(moyennes))
+        print("\nÉtudiants ayant une moyenne >= 15 :")
+        for etudiant in evalues:
+            if etudiant["moyenne"] >= 15:
+              print(etudiant["prenom"], etudiant["nom"],
+
+                      ":", etudiant["moyenne"])
+    else:
+        print("Aucun étudiant évalué.")
+    print("==================================")
